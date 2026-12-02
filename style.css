@@ -1,0 +1,48 @@
+body {
+  background-color: darkgreen;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+h1 {
+  color: red;
+  font-size: 40px;
+}
+#bottom-pic {
+  width: 500px;
+  border: 3px solid gold;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+#box {
+  background-color: darkred;
+  width: 500px;
+  margin: auto;
+  padding: 20px;
+  border: 3px solid gold;
+  border-radius: 15px;
+}
+
+button {
+  width: 80%;
+  padding: 12px;
+  margin: 5px;
+  font-size: 18px;
+  border-radius: 10px;
+}
+
+#time {
+  font-size: 30px;
+  color: gold;
+}
+
+#restart {
+  width: 200px;
+  background-color: gold;
+}
+
+#bottom-pic {
+  width: 100%;
+  margin-top: 20px;
+}

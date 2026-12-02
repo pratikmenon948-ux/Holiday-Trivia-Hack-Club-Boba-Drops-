@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Holiday Trivia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Holiday Trivia</h1>
+
+<div id="box">
+  <p>Score: <span id="score">0</span></p>
+  <p id="time">15</p>
+  <h2 id="question"></h2>
+  <button id="b0" onclick="pick(0)"></button><br>
+  <button id="b1" onclick="pick(1)"></button><br>
+  <button id="b2" onclick="pick(2)"></button><br>
+  <button id="b3" onclick="pick(3)"></button>
+  <p id="msg"></p>
+</div>
+
+<br>
+<button id="restart" onclick="location.reload()">🔄 Restart</button>
+
+<img id="bottom-pic" src="https://static.vecteezy.com/system/resources/thumbnails/003/755/365/small_2x/holidays-greeting-card-for-winter-happy-holidays-fir-tree-branches-frame-with-lettering-3d-ball-vector.jpg">
+
+<script>
+var questions = [
+  ["What color is Rudolph's nose?", "Blue", "Red", "Green", "Gold", 1],
+  ["Where does Santa live?", "South Pole", "Iceland", "North Pole", "Canada", 2],
+  ["How many nights is Hanukkah?", "8", "5", "10", "12", 0],
+  ["How many days is Kwanzaa?", "3", "12", "5", "7", 3],
+  ["What spice is in gingerbread?", "Ginger", "Pepper", "Mint", "Salt", 0],
+  ["What day is New Year's Day?", "Dec 31", "Jan 2", "Jan 1", "Feb 1", 2],
+  ["A snowman's nose is usually a...", "Carrot", "Rock", "Stick", "Button", 0],
+  ["What do you hang by the fireplace?", "Hats", "Stockings", "Mittens", "Scarves", 1]
+];
+
+var n = 0;
+var score = 0;
+var time = 15;
+var timer;
+
+function show() {
+  document.getElementById("question").innerHTML = questions[n][0];
+  document.getElementById("b0").innerHTML = questions[n][1];
+  document.getElementById("b1").innerHTML = questions[n][2];
+  document.getElementById("b2").innerHTML = questions[n][3];
+  document.getElementById("b3").innerHTML = questions[n][4];
+
+  time = 15;
+  document.getElementById("time").innerHTML = time;
+  clearInterval(timer);
+  timer = setInterval(countdown, 1000);
+}
+
+function countdown() {
+  time = time - 1;
+  document.getElementById("time").innerHTML = time;
+  if (time == 0) {
+    document.getElementById("msg").innerHTML = "Time's up!";
+    nextQuestion();
+  }
+}
+
+function pick(answer) {
+  if (answer == questions[n][5]) {
+    score = score + 1;
+    document.getElementById("score").innerHTML = score;
+    document.getElementById("msg").innerHTML = "Correct!";
+  } else {
+    document.getElementById("msg").innerHTML = "Wrong!";
+  }
+  nextQuestion();
+}
+
+function nextQuestion() {
+  n = n + 1;
+  if (n < questions.length) {
+    show();
+  } else {
+    clearInterval(timer);
+    document.getElementById("box").innerHTML =
+      "<h2>Game over! You got " + score + " out of " + questions.length + "!</h2>";
+  }
+}
+
+show();
+</script>
+</body>
+</html>
